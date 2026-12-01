@@ -206,6 +206,7 @@ void longest_HLine(Image* img)
         {
             if(img->map[i][j] == 0)
             {
+                (0)
             }
         }
     }
