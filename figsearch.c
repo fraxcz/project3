@@ -98,7 +98,7 @@ int main(int argc, char** argv)
 
     Line line = {0};
 
-    ////---------------- user input handling ----------------
+    //---------------- user input handling ----------------
     switch(selectedOption)
     {
         case HLINE:
@@ -133,7 +133,7 @@ int main(int argc, char** argv)
         return 0;
     }
     
-    // ////---------------- function's output ----------------
+    //---------------- function's output ----------------
     switch(selectedOption)
     {
         case HLINE:
@@ -192,7 +192,7 @@ Image* create_image(int r, int c)
     {
         img->map[i] = calloc(c, sizeof(int));
 
-        if(img->map[i] == NULL) //if we can't allocate columns, we free columns that were allocated succesfully, then return NULL
+        if(img->map[i] == NULL) //if columns aren't allocated, free columns that were allocated succesfully, then return NULL
         {
             for(int j = 0; j < img->r; j++)
             {
@@ -348,7 +348,7 @@ void longest_HLine(Image* img, Line* line)
             }
         }
 
-        if(l.len > longest_l.len)
+        if(l.len > longest_l.len) // if the end of the column is reached, see which of the lines is bigger, since the else condition won't trigger
         {
             longest_l.row_start = l.row_start;
             longest_l.column_start = l.column_start;
@@ -377,7 +377,7 @@ void longest_VLine(Image* img, Line* line)
                 l.len = 1;
                 int current_r = i + 1;
 
-                while(current_r < img->r)
+                while(current_r < img->r) // first find 1 in row, then check the column
                 {
                     if(img->map[current_r][j] == 1)
                     {
@@ -417,7 +417,7 @@ void biggest_rectangle(Image* img, Line* line)
 
     for(int i = r - 1; i >=0; i--)
     {
-        right->map[i][c-1] = img->map[i][c-1]; // we start from the last but one, the last column doesn't change
+        right->map[i][c-1] = img->map[i][c-1]; // iterate right to left, starting from the next-to-last column (the last column is left unchanged)
 
         for(int j = c - 2; j >=0; j--)
         {
@@ -433,7 +433,7 @@ void biggest_rectangle(Image* img, Line* line)
     //down table
     for(int i = c - 1; i >= 0; i--)
     {
-        down->map[r - 1][i] = img->map[r-1][i]; // we start from the last but one, the last row doesn't change
+        down->map[r - 1][i] = img->map[r-1][i]; // iterate down to up, starting from the next-to-last row (the last row is left unchanged)
 
         for(int j = r - 2; j >= 0; j--)
         {
@@ -466,7 +466,7 @@ void biggest_rectangle(Image* img, Line* line)
             if (down->map[i][j] < max_s) // we need to check the lowest value between right map coord value and down map coord value, because rectangle has all 4 sides equal
                 max_s = down->map[i][j];
             
-            for (int k = max_s; k > line->len; k--) // we then proceed to find the rectangle; if we can't find the rectangle, we lower the edge and if it's still bigger than our biggest rectangle edge, we try to find that rectangle
+            for (int k = max_s; k > line->len; k--) // we then proceed to find the rectangle; if we can't find the rectangle, we lower the size of the edge and if it's still bigger than our biggest rectangle edge, we try to find that rectangle
             {
                 if (right->map[i + k - 1][j] >= k && // lower right map coord >= k (including k because k is still bigger)
                     down->map[i][j + k - 1] >= k) // rightmost down map coord >= k (including k because k is still bigger)
