@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-#include <stdbool.h>
 
 #define OPTIONS_LEN 4
 
@@ -101,6 +100,12 @@ int main(int argc, char** argv)
     //---------------- user input handling ----------------
     switch(selectedOption)
     {
+
+        case TEST:
+            fprintf(stdout, "Valid\n");
+            free_image(img);
+            return 0;
+
         case HLINE:
             longest_HLine(img, &line);
             break;
@@ -109,22 +114,14 @@ int main(int argc, char** argv)
             longest_VLine(img, &line);
             break;
 
+        case SQUARE:
+            biggest_rectangle(img, &line);
+            break;
+
         case ERROR:
             free_image(img);
             fprintf(stderr, "Invalid option.\n");
             return 1;
-
-        case SQUARE:
-            biggest_rectangle(img, &line);
-            break;
-            
-        case TEST:
-            fprintf(stdout, "Valid\n");
-            free_image(img);
-            return 0;
-
-        default:
-            break;
     }
 
     if(line.len == 0) // means function didn't find line/square, so length is 0
